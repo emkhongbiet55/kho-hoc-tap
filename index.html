@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho Đề Ôn Thi ĐH – ĐGNL, Toán, Vật Lý, Tiếng Anh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="#exams">
+        <span class="brand-icon" id="brandShort">ÔT</span>
+        <span id="brandName">Kho Đề Ôn Thi ĐH</span>
+      </a>
+      <nav class="nav-tabs" id="navTabs" aria-label="Điều hướng chính"></nav>
+      <button class="theme-btn" id="themeToggle" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">🌙</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div>
+          <div class="hero-badge" id="heroBadge">🎓 Kho đề ôn thi Đại học đa môn</div>
+          <h1 id="heroTitle">Kho Đề Ôn Thi ĐH</h1>
+          <p id="heroTagline">Tổng hợp đề thi thật & đề minh họa ĐGNL (V-ACT), Toán, Vật Lý, Tiếng Anh dạng PDF có đáp án.</p>
+        </div>
+        <div class="progress-box">
+          <div class="progress-top">
+            <span class="progress-label">Tiến độ luyện đề của bạn</span>
+            <span class="progress-count" id="progressCount">0/10 đề</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-sub" id="progressSub">Nhấn ✓ trên từng đề để lưu tiến độ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="mainContent">
+    <!-- TAB 1: KHO ĐỀ THI ĐA MÔN -->
+    <section class="section active" id="sec-exams">
+      <div class="section-head">
+        <h2>Kho đề thi các môn</h2>
+        <p>Chọn môn học bên dưới để xem đề trực tiếp trên trình duyệt hoặc tải PDF về máy.</p>
+      </div>
+
+      <div class="subject-bar" id="subjectBar"></div>
+
+      <div class="controls">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="examSearch" class="search-input" placeholder="Tìm theo tên đề, năm (2026, 2025...), đợt thi..." />
+        </div>
+        <div class="filter-row" id="yearFilters"></div>
+        <div class="filter-row" id="categoryFilters"></div>
+      </div>
+
+      <div class="grid" id="examGrid"></div>
+    </section>
+
+    <!-- TAB 2: KIẾN THỨC & MẸO LÀM BÀI -->
+    <section class="section" id="sec-knowledge">
+      <div class="section-head">
+        <h2>Kiến thức & Mẹo làm bài</h2>
+        <p>Nơi tổng hợp công thức, chiến thuật làm bài và ghi chú ôn tập cho các môn.</p>
+      </div>
+      <div class="grid" id="knowledgeGrid"></div>
+    </section>
+
+    <!-- TAB 3: CÔNG CỤ ÔN THI -->
+    <section class="section" id="sec-tools">
+      <div class="section-head">
+        <h2>Công cụ ôn thi</h2>
+        <p>Các công cụ bấm giờ, tính điểm và hỗ trợ học tập sẽ được tích hợp tại đây.</p>
+      </div>
+      <div class="grid" id="toolLinksGrid"></div>
+    </section>
+  </main>
+
+  <!-- PDF PREVIEW MODAL -->
+  <div class="modal" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Xem đề thi</div>
+        <div class="modal-actions">
+          <a class="btn btn-secondary" id="modalNewTab" href="#" target="_blank" rel="noopener">Mở tab mới ↗</a>
+          <a class="btn btn-primary" id="modalDownload" href="#" download>Tải PDF</a>
+          <button class="btn btn-secondary" id="modalClose" aria-label="Đóng">✕</button>
+        </div>
+      </div>
+      <iframe class="modal-frame" id="modalFrame" title="Trình xem PDF"></iframe>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p id="footerNote"></p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
